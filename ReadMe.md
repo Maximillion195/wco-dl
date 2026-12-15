@@ -250,13 +250,13 @@ and then, execute with this :
 
 ## Python Support
 - [ ] Python 2.7 or earlier (Will not support)
-- [x] Python 3.5 or newer
+- [x] Python 3.6 or newer
 
 ## Windows Binary
 It is recommended that windows users use this binary to save both, your head and time from installing all the dependencies. 
 
 Go download this binary and start using the script right off the bat:
-* `Binary (x64)` : [Click Here](https://github.com/EpicUnknown/wco-dl/releases/latest)
+* `Binary (x64)` : [Click Here](https://github.com/Maximillion195/wco-dl/releases/latest)
 
 
 ## List of Arguments
@@ -266,32 +266,32 @@ Currently, the script supports these arguments :
 -i,--input                             Defines the input link to the show. [REQUIRED]
 --version                              Prints the VERSION and exits.
 -q,--quality                           Video quality: 480, 720 or 1080 (Default = 480). 480 picks the SD source; 720 and 1080 both pick the best HD source the episode offers (1080 when available, otherwise 720).
---lang,--language                      Audio language for shows that offer both: dub or sub (Default = dub). Only applies to show URLs, not single episodes.
+--lang,--language                      Audio language for shows that list both dubbed and subbed episodes: dub or sub. Without it, the dub is downloaded, unless the show URL ends in -english-subbed (then sub). Shows with only one language download that language. Ignored for single episode URLs.
 -hd,--highdef                          [Legacy] Same as -q 720. Use -q/--quality instead.
 --quiet                                Does not show download progress. (This used to be -q, which is now --quality.)
 -v,--verbose                           Starts Verbose Logging for detailed information.
--o,--ouput                             Specifies download location
+-o,--output                            Specifies download location
 -se,--season                           Selects the season to download of a show (Default = All)
--epr,--episoderange                    Selects the range of episodes to download (Default = All) [ Ex : --range 1-10 (This will download first 10 episodes of ALL Seasons!)]
+-epr,--episoderange                    Selects the range of episodes to download (Default = All) [ Ex : -epr 1-10 (This will download first 10 episodes of ALL Seasons!)]
 -x,--exclude                           Specifies what shows not to download [Ex: -x ova,special will make it so no ova or special episodes are downloaded]
 -n,--newest                            Downloads the newest episode of the show given.
 -sh, --show_downloaded_animes          Show all downloaded shows and episodes.
 -us, --update_shows                    Update all shows in your database that have new episodes.
 -b, --batch                            Batch download, download multiple anime [Ex : -b ./shows.txt (a text file with one show per line, either a show name such as naruto or a full wcostream URL)].
--t, --threads                          This will create multiple threads, in other words download multiple episodes at ones [Ex : -t 4 (Number of threads to create).
+-t, --threads                          This will create multiple threads, in other words download multiple episodes at once [Ex : -t 4 (Number of threads to create)].
 ```
 
 ### Examples
 ```
 # Download in 1080p
-./wco-dl -i https://www.wcostream.tv/anime/naruto -q 1080
+__main__.py -i https://www.wcostream.tv/anime/naruto -q 1080
 
 # Download subbed anime
-./wco-dl -i https://www.wcostream.tv/anime/bleach --lang sub
+__main__.py -i https://www.wcostream.tv/anime/bleach --lang sub
 
 # Batch download with names
 echo -e "naruto\nbleach\none-piece" > shows.txt
-./wco-dl -b shows.txt --lang dub -q 720
+__main__.py -b shows.txt --lang dub -q 720
 ```
 
 ### Batch file format
@@ -303,7 +303,7 @@ https://www.wcostream.tv/anime/one-piece
 ```
 
 ## Usage
-With this script, you have to pass arguments in order to be able to download anything. Passing arguments in a script is pretty easy. Since the script is pretty basic, it doesn't have too many arguments. Go check the [`ARGUMENTS SECTION`](https://github.com/EpicUnknown/wco-dl#list-of-arguments) to know more about which arguments the script offers.
+With this script, you have to pass arguments in order to be able to download anything. Passing arguments in a script is pretty easy. Since the script is pretty basic, it doesn't have too many arguments. Go check the [`ARGUMENTS SECTION`](#list-of-arguments) to know more about which arguments the script offers.
 
 Default Download Location will be the directory in which you run this script. Inside of an Output folder will be each of the show names you have downloaded.
 
@@ -325,7 +325,7 @@ After you've saved this script in a directory/folder, you need to open `command 
 
 
 ### Linux/Debian
-After you've saved this script in a directory/folder, you need to open `command prompt` and browse to that directory and then execute the script. Let's do it step by step :
+After you've saved this script in a directory/folder, you need to open a `terminal` and browse to that directory and then execute the script. Let's do it step by step :
 * Open a terminal, `Ctrl + Alt + T` is the shortcut to do so (if you didn't know).
 * Now, change the current working directory of the terminal to the one where you've downloaded this repository.
 * Now, in the Terminal, type this :
@@ -335,7 +335,7 @@ After you've saved this script in a directory/folder, you need to open `command 
 ### Example Commands
 `__main__.py -i "<Whole Show URL>" -x special,ova -se 2 -epr 1-10` - Download Episodes 1-10 in Season 2 minus specials and ovas
 
-`__main__.py -i "<Single Episode URL>" -o "/home/username/shows/showname` - Download to a specific path!
+`__main__.py -i "<Single Episode URL>" -o "/home/username/shows/showname"` - Download to a specific path!
 
 `__main__.py -i "<Whole Show URL>" -epr 1-10` - Download Episodes 1-10 in ALL seasons
 
@@ -347,20 +347,14 @@ After you've saved this script in a directory/folder, you need to open `command 
 
 ### Example URLs
 * WCOStream :
-    * Single Episode : (https://www.wcostream.com/cool-show-name-here-episode-17-english-subbed)
-    * Whole Show : (https://www.wcostream.com/anime/cool-show-name-here-english-subbed)
-
-## Features
-This is a very basic and small script, so at the moment it only have a few features.
-* Downloads a Single episode
-* Downloads and puts them all in a directory named "Output".
-* Downloads all the episodes for a show available on WCO Stream.
+    * Single Episode : (https://www.wcostream.tv/cool-show-name-here-episode-17-english-subbed)
+    * Whole Show : (https://www.wcostream.tv/anime/cool-show-name-here-english-subbed)
 
 ## Opening An Issue/Requesting A Site
-If your're planning to open an issue for the script or ask for a new feature or anything that requires opening an Issue, then please do keep these things in mind.
+If you're planning to open an issue for the script or ask for a new feature or anything that requires opening an Issue, then please do keep these things in mind.
 
 ### Reporting Issues
-PLEASE RUN THIS SCRIPT IN A COMMAND LINE (as mentioned in the Usage section) AND DON'T SAY THAT `THE SCRIPT CLOSED TOO QUICK, I COULDN'T SEE`. If something doesn't work like it's supposed to, run the command with the `--verbose` argument. It'll create a `Error Log.txt` file in the same directory. Upload the content of that file on Github Gists/Pastebin etc. and share that link.
+PLEASE RUN THIS SCRIPT IN A COMMAND LINE (as mentioned in the Usage section) AND DON'T SAY THAT `THE SCRIPT CLOSED TOO QUICK, I COULDN'T SEE`. If something doesn't work like it's supposed to, run the command with the `--verbose` argument. It'll create an `Error Log.log` file in the same directory. Upload the content of that file on Github Gists/Pastebin etc. and share that link.
 
 If you're here to report an issue, please follow the basic syntax to post a request :
 
@@ -368,7 +362,7 @@ If you're here to report an issue, please follow the basic syntax to post a requ
 
 **Command Line Arguments You Gave** : The whole command that you gave to execute/run this script.
 
-**Verbose Log Link** : Link to the Gist/Pastebin that holds the content of Error Log.txt.
+**Verbose Log Link** : Link to the Gist/Pastebin that holds the content of Error Log.log.
 
 **Long Explanation** : Describe in details what you saw, what should've happened and what actually happened.
 

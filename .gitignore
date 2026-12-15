@@ -5,10 +5,10 @@
 failed.txt
 settings.json
 /Output
-/dist
-/build
+dist/
+build/
 /.idea
-/__pycache__
+__pycache__/
 config/
 
 .DS_Store
